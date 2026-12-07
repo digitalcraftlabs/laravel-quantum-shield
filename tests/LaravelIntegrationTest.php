@@ -74,7 +74,8 @@ final class LaravelIntegrationTest extends TestCase
     {
         $this->bindTestProviders();
         $this->expectException(RuntimeException::class);
-        (new ShieldRecord())->secret='private message';
+        $model=new ShieldRecord();
+        $model->secret='private message';
     }
 
     public function testMissingProviderFailsClosed(): void
