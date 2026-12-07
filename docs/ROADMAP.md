@@ -6,10 +6,12 @@
 - [x] Native CI for OpenSSL round-trip
 - [x] Experimental envelope encryption, key-ring contract and full re-encryption rotation
 - [x] Experimental encrypted local key store, Artisan commands, Laravel configuration and string cast
-- [ ] Verify new CI, full Laravel integration tests and FIPS 203 known-answer tests
+- [x] Experimental ML-DSA-65 signature provider and context-bound manager
+- [x] Hybrid TLS deployment guidance (not application-level hybrid encryption)
+- [ ] Verify signature CI, full Laravel integration tests and NIST known-answer tests
 - [ ] Adopt reviewed interoperable envelope profile and authenticate public keys
 - [ ] External KMS and transactional record migration
-- [ ] Standardized hybrid KEM and ML-DSA signatures
-- [ ] Benchmarks, fuzzing, interoperability and independent security audit
+- [ ] Standardized application-level hybrid KEM and interoperability
+- [ ] Benchmarks, fuzzing and independent security audit
 
 No production release until all security gates pass.
