@@ -37,7 +37,7 @@ final class AcvpVectorTest extends TestCase
 
     private function publicPem(string $raw,int $oidFamily,int $oidAlgorithm): string
     {
-        $algorithm="\x30\x0b\x06\x09\x60\x86\x48\x01\x65\x03".chr($oidFamily).chr($oidAlgorithm);
+        $algorithm="\x30\x0b\x06\x09\x60\x86\x48\x01\x65\x03\x04".chr($oidFamily).chr($oidAlgorithm);
         return $this->pem('PUBLIC KEY',$this->tlv(0x30,$algorithm.$this->tlv(3,"\x00".$raw)));
     }
 

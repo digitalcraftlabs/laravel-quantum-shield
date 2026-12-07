@@ -49,4 +49,14 @@ final class FileKeyRingTest extends TestCase
         $this->expectException(RuntimeException::class);
         $ring->add('v1','other','other');
     }
+
+    public function testKeyInventoryIsSortedAndContainsIdentifiersOnly(): void
+    {
+        $ring=new FileKeyRing($this->dir,random_bytes(32));
+        $ring->add('v2','public-two','private-two');
+        $ring->add('v1','public-one','private-one');
+
+        self::assertSame(['v1','v2'],$ring->keyIds());
+        self::assertStringNotContainsString('private-one',json_encode($ring->keyIds(),JSON_THROW_ON_ERROR));
+    }
 }

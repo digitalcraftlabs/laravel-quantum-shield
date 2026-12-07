@@ -89,6 +89,7 @@ final class LaravelIntegrationTest extends TestCase
         $this->artisan('list',['--raw'=>true])
             ->expectsOutputToContain('quantum-shield:key:generate')
             ->expectsOutputToContain('quantum-shield:key:activate')
+            ->expectsOutputToContain('quantum-shield:key:list')
             ->assertExitCode(0);
     }
 }

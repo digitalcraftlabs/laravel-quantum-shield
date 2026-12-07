@@ -48,6 +48,28 @@ final class FileKeyRing implements KeyRing
         return $id;
     }
 
+    /** @return list<string> Key identifiers only; never returns key material. */
+    public function keyIds(): array
+    {
+        return $this->locked(function(): array {
+            $ids=[];
+            foreach (scandir($this->directory) ?: [] as $name) {
+                if (!str_ends_with($name,'.key')) {
+                    continue;
+                }
+                $id=substr($name,0,-4);
+                $this->validate($id);
+                $path=$this->directory.'/'.$name;
+                if (is_link($path) || !is_file($path) || (fileperms($path)&0077)!==0) {
+                    throw new RuntimeException('Missing or insecure key file');
+                }
+                $ids[]=$id;
+            }
+            sort($ids,SORT_STRING);
+            return $ids;
+        });
+    }
+
     public function publicKey(string $id): string { return $this->readKey($id)['public']; }
     public function privateKey(string $id): string { return $this->readKey($id)['private']; }
 

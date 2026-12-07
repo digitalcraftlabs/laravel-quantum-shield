@@ -9,6 +9,7 @@ use DigitalCraftLabs\QuantumShield\Providers\OpenSslKemProvider;
 use DigitalCraftLabs\QuantumShield\Storage\FileKeyRing;
 use DigitalCraftLabs\QuantumShield\Commands\GenerateKey;
 use DigitalCraftLabs\QuantumShield\Commands\ActivateKey;
+use DigitalCraftLabs\QuantumShield\Commands\ListKeys;
 use RuntimeException;
 
 final class QuantumShieldServiceProvider extends ServiceProvider
@@ -41,7 +42,7 @@ final class QuantumShieldServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->publishes([__DIR__.'/../config/quantum-shield.php'=>config_path('quantum-shield.php')],'quantum-shield-config');
-            $this->commands([GenerateKey::class,ActivateKey::class]);
+            $this->commands([GenerateKey::class,ActivateKey::class,ListKeys::class]);
         }
     }
 }
