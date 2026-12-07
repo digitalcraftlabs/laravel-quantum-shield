@@ -151,7 +151,7 @@ final class FileKeyRing implements KeyRing
         }
     }
 
-    private function locked(callable $fn): void
+    private function locked(callable $fn): mixed
     {
         $path=$this->directory.'/.lock';
         if (is_link($path)) { throw new RuntimeException('Invalid lock'); }
@@ -159,7 +159,7 @@ final class FileKeyRing implements KeyRing
         if ($handle===false) { throw new RuntimeException('Cannot open lock'); }
         try {
             if (!chmod($path,0600) || !flock($handle,LOCK_EX)) { throw new RuntimeException('Cannot acquire lock'); }
-            $fn();
+            return $fn();
         } finally {
             flock($handle,LOCK_UN);
             fclose($handle);
