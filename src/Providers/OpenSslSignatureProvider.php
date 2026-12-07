@@ -123,7 +123,10 @@ final class OpenSslSignatureProvider implements SignatureProvider
                 $code=$status['exitcode'];
                 proc_close($proc);
                 if ($code===0) { return true; }
-                if ($verification && $code===1) { return false; }
+                // pkeyutl can use different non-zero exit codes for invalid signatures
+                // across OpenSSL builds. Verification is a predicate: every completed
+                // verification operation that does not succeed must return false.
+                if ($verification) { return false; }
                 throw new RuntimeException('OpenSSL operation failed');
             }
             usleep(10000);
