@@ -64,6 +64,12 @@ final class EnvelopeManager
         }
     }
 
+    /** Read the envelope's untrusted key ID. Authenticate the payload with decrypt() before relying on it. */
+    public function keyId(string $payload): string
+    {
+        return $this->parse($payload)[0];
+    }
+
     /** Authenticate and fully re-encrypt with a fresh data key under the active recipient key. */
     public function rotate(string $payload, string $context = ''): string
     {

@@ -10,6 +10,7 @@ use DigitalCraftLabs\QuantumShield\Storage\FileKeyRing;
 use DigitalCraftLabs\QuantumShield\Commands\GenerateKey;
 use DigitalCraftLabs\QuantumShield\Commands\ActivateKey;
 use DigitalCraftLabs\QuantumShield\Commands\ListKeys;
+use DigitalCraftLabs\QuantumShield\Commands\RotateEncryptedData;
 use RuntimeException;
 
 final class QuantumShieldServiceProvider extends ServiceProvider
@@ -42,7 +43,7 @@ final class QuantumShieldServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->publishes([__DIR__.'/../config/quantum-shield.php'=>config_path('quantum-shield.php')],'quantum-shield-config');
-            $this->commands([GenerateKey::class,ActivateKey::class,ListKeys::class]);
+            $this->commands([GenerateKey::class,ActivateKey::class,ListKeys::class,RotateEncryptedData::class]);
         }
     }
 }
