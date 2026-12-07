@@ -1,0 +1,39 @@
+{
+  "name": "digitalcraftlabs/laravel-quantum-shield",
+  "description": "Crypto-agile post-quantum encryption toolkit for Laravel",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "DigitalCraftLabs"
+    }
+  ],
+  "require": {
+    "php": "^8.3",
+    "ext-openssl": "*",
+    "illuminate/support": "^12.0 || ^13.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.5 || ^12.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "DigitalCraftLabs\\QuantumShield\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "DigitalCraftLabs\\QuantumShield\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "DigitalCraftLabs\\QuantumShield\\QuantumShieldServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "phpunit tests"
+  }
+}
