@@ -1,0 +1,18 @@
+name: Native Sodium integration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sodium:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: sodium, openssl, pdo_sqlite
+          tools: composer:v2
+      - run: php --ri sodium
+      - run: composer install --prefer-dist --no-interaction
+      - run: QUANTUM_SHIELD_REQUIRE_SODIUM=1 vendor/bin/phpunit tests/SodiumProviderTest.php
