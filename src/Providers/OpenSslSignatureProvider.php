@@ -49,14 +49,23 @@ final class OpenSslSignatureProvider implements SignatureProvider
 
     public function verify(#[SensitiveParameter] string $message,string $signature,string $publicKey): bool
     {
+        return $this->verifyWithContext($message,$signature,$publicKey,'');
+    }
+
+    /** Low-level FIPS 204 native context; distinct from application framing. */
+    public function verifyWithContext(#[SensitiveParameter] string $message,string $signature,string $publicKey,string $context): bool
+    {
         $this->checkMessage($message);
+        if (strlen($context)>255) { throw new RuntimeException('Invalid native context length'); }
         if (strlen($signature)!==self::SIGNATURE_BYTES) { return false; }
-        return $this->workspace(function(string $dir) use ($message,$signature,$publicKey): bool {
+        return $this->workspace(function(string $dir) use ($message,$signature,$publicKey,$context): bool {
             $this->write($dir.'/public.pem',$publicKey,16384);
             $this->validateKey($dir,true);
             $this->write($dir.'/message',$message,self::MAX_MESSAGE);
             $this->write($dir.'/signature',$signature,self::SIGNATURE_BYTES);
-            return $this->run(['pkeyutl','-verify','-rawin','-pubin','-inkey','public.pem','-in','message','-sigfile','signature'],$dir,true);
+            $args=['pkeyutl','-verify','-rawin','-pubin','-inkey','public.pem','-in','message','-sigfile','signature'];
+            if ($context!=='') { array_push($args,'-pkeyopt','hexcontext-string:'.bin2hex($context)); }
+            return $this->run($args,$dir,true);
         });
     }
 
