@@ -1,0 +1,17 @@
+name: Experimental crypto benchmarks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose run --build --rm test composer install --no-interaction
+      - run: docker compose run --rm -T test php benchmarks/run.php 100 > benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quantum-shield-benchmark
+          path: benchmark.json
